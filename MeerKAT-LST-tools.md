@@ -1,7 +1,8 @@
 # Time calculations providing LST information relative to the MeerKAT telescope
+`astrokat-lst.py -h`
 
 * Current LST at MeerKAT telescope:   
-`astrokat-lst.py -h`
+`astrokat-lst.py`
 > Current clock times at MeerKAT:   
 > Now is 2018/9/20 11:19:21Z UTC and 12:42:19.57 LST
 
