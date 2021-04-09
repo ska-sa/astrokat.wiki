@@ -2,59 +2,6 @@
 User tool to find the closest, good calibrators to a target, as well as create a CSV catalogue file.   
 `astrokat-targets.py -h`
 
-```
-usage: astrokat-targets.py [options]
-
-calibrator selection for MeerKAT telescope
-
-optional arguments:
-  -h, --help            show this help message and exit
-  --version             show program's version number and exit
-  --pi PI               name of principle investigator or designated project
-                        leader (default: None)
-  --contact CONTACT     PI contact details, such as email address or phone
-                        number (default: None)
-  --prop-id PROP_ID     proposal ID (default: None)
-  --cal-tags <tag> [<tag> ...]
-                        list of tags specifying types of calibrators to
-                        provide: gain bp flux pol (default: None)
-  --cat-path CAT_PATH   path to calibrator catalogue folder (default: None)
-  --solar-angle SOLAR_ANGLE
-                        solar separation angle from target observation region
-                        (default: 20.0)
-  --datetime DATETIME   catalogue creation or viewing date and time with
-                        string format 'YYYY-MM-DD HH:MM' (default: 2019-02-06
-                        15:04:40.691558)
-  --horizon HORIZON     minimum pointing angle of MeerKAT dish (default: 17.0)
-  --lst                 display rise and set times in LST (default UTC)
-                        (default: False)
-
-observation target specification (*required*):
-  multiple targets are added using an input file, while for a single target
-  a quick command line option is also available -- simultaneous use of a
-  catalogue and input target is not allowed.
-
-  --infile INFILE       observation targets as CSV input file (default: None)
-  --target Name RA Decl
-                        returns MeerKAT LST range for a celestial target with
-                        coordinates HH:MM:SS DD:MM:SS (default: None)
-  --view CATALOGUE      display catalogue sources elevation over time
-                        (default: None)
-
-catalogue output options:
-  options to view constructed observation catalogue
-
-  --outfile OUTFILE     path and name for observation catalogue CSV file (if
-                        not provided, only target listing will be displayed)
-                        (default: None)
-  --text-only           output observation target information text only
-                        (default: False)
-  --all-cals            show all primary calibrators in catalogue (default:
-                        False)
-  --view-tags <tag> [<tag> ...]
-                        list of plot options for target visualization:
-                        elevation solarangle riseset (default: elevation)
-```
 
 #### Basic functionality
 The tool requires that a target, or a catalogue file be specified.   
