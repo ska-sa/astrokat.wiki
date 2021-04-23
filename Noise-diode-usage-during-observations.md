@@ -62,7 +62,7 @@ observation_loop:
       - name=azel, azel=50.26731 43.70517, tags=target, duration=300.0, nd=10
 ```
 It takes time for the command to trigger the noise diode to get to all the digitisers, so in order to ensure the on/off setting of the noise diodes are in sync, a timestamp at which to execute the command must be provided. Else the on/off event will the staggered depending on when the command reaches the digitiser and get executed.     
-To ensure all the antenna noise diodes in the array are activated and deactivated synchronously, the system will apply a default `3 second` time delay (`lead_time`) before executing the command.
+To ensure all the antenna noise diodes in the array are activated and deactivated synchronously, the system will apply a default `5 second` time delay (`lead_time`) before executing the command.
 This default `lead_time` can be adjusted by the observer by adding the `noise_diode` option in the example above
 ```
 noise_diode:
