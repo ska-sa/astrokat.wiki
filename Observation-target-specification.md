@@ -26,7 +26,7 @@ A list of tags associated with the provided target coordinates.
 These are generally provided by the proposing astronomer for pointing information.   
 The first tag is always the format of the coordinates provided:    
 `radec` or `azel` or `gal`   
-For targets the explicit `target` tag or epoch `B1950` can be provided. `J2000` is assumed as default epoch.
+`J2000` is assumed as default epoch.
 
 The following calibrator tags may appear in submitted/existing catalogues: `delaycal`, `gaincal`, `bpcal`, `fluxcal`, `polcal`      
 **Important to note** is that these tags are used by the telescope pipelines and some MeerKAT processing software require the `delaycal` tag for secondary gain/phase calibrators.
@@ -39,17 +39,25 @@ and not discussed further.
 
 The targets can be equatorial, horizontal or galactic.
 * Equatorial coordinates
-  * X = ra (right ascension) -- given as HH:MM:SS.f or an angle in degrees
-  * Y = dec (declination) -- given as [sign]DD:MM:SS.f or an angle in degrees
+  * X = ra (right ascension) -- given as HH:MM:SS.f
+  * Y = dec (declination) -- given as [sign]DD:MM:SS.f
 * Horizontal coordinates
   * X = az (azimuth angle) -- given as an angle in degrees
-  * Y = alt (altitude angle) -- given as angle above horizon
+  * Y = alt (altitude angle) -- given as angle above horizon in degrees
 * Galactic coordinates (Heliocentric)
   * X = l (galactic longitude) -- given as an angle in degrees
   * Y = b (galactic latitude) -- given as an angle in degrees
 
 It is important to note that the target coordinates must be **astrometric**. That means the coordinates for the epoch specified.   
 Maximum northern pointing angle for MeerKAT is **+33**.
+
+## Notes on observation behaviour
+Fundamentally AstroKAT assumes and schedules targets in equatorial coordinates with delay tracking enabled.
+Thus, internally, galactic coordinates will be converted to their equatorial (ICRS) coordinates when observing.
+In general, horizontal coordinate specifications will be submitted as is, since the anticipated behaviour is pointing at a specific location -- and waiting for the sky to drift by.
+Since a phase center does not exist when specifying horizontal coordinates, these pointings will not have delay tracking corrections.    
+The exception to the rule is when horizontal coordinates are specified for "scan" type observations.
+For these short observations the horizontal will be converted to equatorial coordinates at the time of observation, and delay tracking enabled for the scan procedures.
 
 ## Example Targets
 Targets are implemented using [katpoint](https://pypi.org/project/katpoint/), based on [PyEphem](http://rhodesmill.org/pyephem/)
