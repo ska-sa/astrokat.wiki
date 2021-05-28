@@ -17,11 +17,13 @@ The following sections describe the process to create an observation file.
 The first step is to construct a simple CSV file listing the desired targets as:   
 `<name>, radec, <RA=HH:MM:SS>, <DEC=DD:MM:SS>`    
 
-Calibrators must be added per target / observation. These include both secondary calibrators such as gain calibrators, as well as primary calibrators such as bandpass and flux calibrators.
-The user can select and specify any calibrator directly as part of the observation. Alternatively, MeerKAT provides catalogues with standard calibrators that are known to work well for MeerKAT observations.
+Calibrators must be added per target / observation.
+These include both secondary calibrators such as gain calibrators, as well as primary calibrators such as bandpass and flux calibrators.
+The user can select and specify any calibrator directly as part of the observation.
+Alternatively, MeerKAT provides catalogues with standard calibrators that are known to work well for MeerKAT observations.
 
 To find MeerKAT standard calibrators for a target use the following python tool:   
-`python astrokat-targets.py --cat-path catalogues/ --target <Name> <RA> DEC --cal-tags <tag> [<tag> ...]`    
+`astrokat-targets.py --cat-path catalogues/ --target <Name> <RA> DEC --cal-tags <tag> [<tag> ...]`    
 
 MeerKAT standard catalogues have a large number of gain calibrators available, but currently only a small number of primary calibrators such as bandpass, flux and polarisation calibrators. Thus, the `astrokat-targets.py` Python tool will find the closest gain calibrator to the target, the closet bandpass and flux calibrators, as well as additional bandpass and flux calibrators to cover the entire LST time range that the target will be visible to ensure a primary calibrator is always visible.
 
