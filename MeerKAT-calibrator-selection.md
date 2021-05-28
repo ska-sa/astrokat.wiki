@@ -42,7 +42,7 @@ The purpose of this information is simply informational and is supplementary to 
 ### Using a single target as input
 Most basic implementation is to view available calibrators for a target   
 ```
-astrokat-targets.py --target 'NGC641_03D03' '01:38:13.250' '-42:37:41.000' --cal-tags gain bp flux --lst  --cat-path catalogues/
+astrokat-targets.py --target 'NGC641_03D03' '01:38:13.250' '-42:37:41.000' --cal-tags gain bp flux --lst  --cat-path catalogues/  --datetime '2019-02-07 04:37:28
 ```
 
 Note the use of the `--lst` flag to display the tabulated rise and set times in LST. This is generally used for planning when catalogues are constructed and calibrators has to be selected.
@@ -119,7 +119,7 @@ NGC641_03D04, radec target, 01:37:01.491, -43:00:32.784
 
 Using the example input file above listing multiple galactic pointings   
 ```
-astrokat-targets.py --cal-tags gain bp flux --outfile mosaic_catalogue.csv --infile sample_targetlist_for_cals.csv  --horizon 20
+astrokat-targets.py --cal-tags gain bp flux --outfile mosaic_catalogue.csv --infile sample_targetlist_for_cals.csv  --horizon 20 --cat-path catalogues/ --datetime '2018-11-14 11:32:31'
 ```
 
 Producing screen output:   
@@ -164,7 +164,7 @@ Elevation plot:
 If the `--datetime` argument is not specified, the current time will be used for all time conversions and elevation calculations. The impact of the `--datetime` argument can be shown in the following examples, using the 55 minimum solar separation angle threshold, `--solar-angle`, to highlight the differences:
 
 ```
-astrokat-targets.py --cal-tags gain bp flux --infile sample_targetlist_for_cals.csv --datetime '2018-04-06 12:34' --text-only  --horizon 20
+astrokat-targets.py --cal-tags gain bp flux --infile sample_targetlist_for_cals.csv --datetime '2018-04-06 12:34' --text-only  --horizon 20 --cat-path catalogues/
 ```
 ```
 Observation Table for 2018/4/6 12:34:00
@@ -184,7 +184,7 @@ J1939-6342      radec bpcal fluxcal             19:39:25.05     -63:42:43.6     
 ```
 Compared to the output by specifying a required solar separation angle larger than the default 20 degrees.   
 ```
-astrokat-targets.py --cal-tags gain bp flux --infile sample_targetlist_for_cals.csv --datetime '2018-04-06 12:34' --solar-angle=55 --text-only  --horizon 20
+astrokat-targets.py --cal-tags gain bp flux --infile sample_targetlist_for_cals.csv --datetime '2018-04-06 12:34' --solar-angle=55 --text-only  --horizon 20 --cat-path catalogues/
 ```
 ```
 Observation Table for 2018/4/6 12:34:00
@@ -201,6 +201,35 @@ J0010-4153      radec bpcal                     0:10:52.52      -41:53:10.8     
 J0155-4048      radec gaincal                   1:55:37.06      -40:48:42.4     05:31:52        17:23:44        3.72
 J0408-6545      radec bpcal fluxcal             4:08:20.38      -65:45:09.6     06:19:00        21:00:05        31.01 ***
 J1939-6342      radec bpcal fluxcal             19:39:25.05     -63:42:43.6     22:04:06        12:23:00        52.49 ***
+```
+
+
+## Solar system bodies
+Solar system body observations rely on the bodies defined by PyEphem's `Planet` and `MoonPlanet` objects
+```
+import ephem
+from pprint import pprint
+pprint(ephem._libastro.builtin_planets())
+```
+
+Using the names of these objects the rise/set times, as well as closest calibrators can be calculated
+```
+astrokat-targets.py --body Jupiter --cat-path catalogues/ --text-only --lst
+astrokat-targets.py --body Jupiter --cat-path catalogues/ --cal-tags gain bp flux pol --text-only --lst  --outfile jupiter.csv
+```
+
+Note the use of the `special` tag in the observation catalogue CSV file
+```
+> cat jupiter.csv
+# Observation catalogue for proposal ID None
+# PI: None
+# Contact details: None
+J0137+3309 | 3C48, radec polcal, 1:37:41.30, 33:09:35.1, (50.0 50000.0 0.524 1.738 -0.6396 0.0498)
+J0408-6545 | 0408-658, radec bpcal fluxcal, 4:08:20.38, -65:45:09.1, (145.0 18000.0 -0.979 3.366 -1.122 0.0861)
+J1939-6342 | 1934-638, radec bpcal fluxcal, 19:39:25.03, -63:42:45.6, (408.0 8640.0 -30.77 26.49 -7.098 0.6053)
+J2158-1501 | 2155-152, radec gaincal, 21:58:06.28, -15:01:09.3
+J2206-1835 | 2203-188, radec bpcal, 22:06:10.42, -18:35:38.7, (145.0 99000.0 2.185 -0.7118 0.1563 -0.0215)
+Jupiter, special
 ```
 
 
