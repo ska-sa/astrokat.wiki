@@ -5,7 +5,11 @@ The most standard observation type is to _`track`_ a target during observation, 
 
 ### Tracking a target
 Stay on target for the duration of the observation by tracking the target in time.   
-Observation input requires a _`target`_ specified as a _`katpoint.Target`_ object, as well as the _`duration`_ to track the target in seconds.
+Observation input requires a _`target`_ specified as a _`katpoint.Target`_ object, as well as the _`duration`_ to track the target in seconds.   
+The system assumes tracking of targets as the default observation type and thus the `type` keyword is optional for these target specifications:   
+`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0`   
+or    
+`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0, type=track`   
 
 
 ### Performing a drift scan
