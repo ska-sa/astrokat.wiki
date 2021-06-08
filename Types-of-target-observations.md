@@ -6,7 +6,7 @@ The most standard observation type is to _`track`_ a target during observation, 
 ### Tracking a target
 Stay on target for the duration of the observation by tracking the target in time.   
 Observation input requires a _`target`_ specified as a _`katpoint.Target`_ object, as well as the _`duration`_ to track the target in seconds.   
-The system assumes tracking of targets as the default observation type and thus the `type` keyword is optional for these target specifications:   
+The system assumes tracking of targets as the default observation type and thus the _`type`_ keyword is optional for these target specifications:   
 `- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0`   
 or    
 `- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0, type=track`   
@@ -36,11 +36,23 @@ The forward projections transform spherical coordinates into planar coordinates.
 
 ### Performing a scan
 Scans across a target: The scan starts at an offset, in degrees, from the target and ends at an offset, in degrees. These offsets are calculated in a projected coordinate system.
-The only required input parameter is the _`target`_ as _`katpoint.Target`_ object, the following optional parameters are available:
-* _`duration`_ : Minimum duration of each scan across target, in seconds
+The only required input parameter is the _`target`_ as _`katpoint.Target`_ object and _`duration`_, with the _`duration`_ specifying the minimum duration of the scan across the target in seconds.    
+The following optional parameters are also available:
 * _`start`_ : Initial scan position as (x, y) offset in degrees
 * _`end `_ : Final scan position as (x, y) offset in degrees
 * _`projection`_ : Name of projection in which to perform
+Example of defining a target scan:   
+```
+scan:
+  start: -3.0,0.0
+  end: 3.0,0.0
+  projection: zenithal-equidistant
+observation_loop:
+  - LST: 18:00
+    target_list:
+       - name=scan_target, azel=50.26731 43.70517, tags=target, duration=30.0, type=scan
+```
+
 
 
 ### Performing a raster scan
