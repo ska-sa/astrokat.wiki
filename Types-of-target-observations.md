@@ -57,11 +57,29 @@ observation_loop:
 
 ### Performing a raster scan
 A series of equidistant scans across a target performed by scanning in either azimuth or elevation.
-The default is to `scan` in azimuth and `step` in elevation, leading to a series of horizontal scans.
-The only required input parameter is the _`target`_ as _`katpoint.Target`_ object, the following optional parameters are available:
+The default is to `scan` in azimuth and `step` in elevation, leading to a series of horizontal scans.    
+Required input parameters for a raster scan observation are:
+* _`target`_ as _`katpoint.Target`_ object
+* _`duration`_ : Minimum duration of the raster scan across target, in seconds
 * _`num_scans`_ : Number of scans across target
+
+The following optional parameters are available:
 * _`scan_duration`_ : Minimum duration of each scan across target, in seconds
 * _`scan_extent`_ : Angular distance of scan along scanning coordinate, in degrees
 * _`scan_spacing`_ : Separation between each consecutive scan in degrees
 * _`scan_in_azimuth`_ : True if scanning in azimuth, while elevation remains fixed; False if scanning in elevation and stepping in azimuth instead
 * _`projection`_ : Name of projection in which to perform
+
+An example of defining a raster scan:   
+```
+raster_scan:
+  num_scans: 3
+  scan_extent: 6.0
+  scan_spacing: 0.5
+  scan_in_azimuth: True
+  projection: plate-carree
+observation_loop:
+  - LST: 18:00
+    target_list:
+       - name=raster_scan_target, azel=50.26731 43.70517, tags=target, duration=90.0, type=raster_scan
+```
