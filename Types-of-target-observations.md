@@ -15,6 +15,11 @@ or
 ### Performing a drift scan
 Track a constant point in front of the target on the expected trajectory, allowing the object to _`drift`_ over the observation point. This generally results in a map of the observed beam pattern.    
 Similar to the _`track`_ observation, a _`target`_ and _`duration`_ is required as input to this observation type.
+The target coordinate given should be the target/point of interest, the system will use the duration of the drift scan to calculate a fixed horizontal position in front of the target that will position the target crossing approximately halve way through the scan.   
+It should be noted that since the telescope continues to point to the same place, no delay tracking updates will be applied during the time of the drift observation.   
+An example definition of a drift scan      
+`name=drift_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=60.0, type=drift_scan`    
+
 
 ## Specialised scan observation types
 Scanning across a target requires a projection correction in order to achieve the expected outcome.
