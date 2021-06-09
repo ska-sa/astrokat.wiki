@@ -88,12 +88,10 @@ This is one of the few planning only options that is ignored once scheduled usin
 | --- | --- |
 | _`obs_duration`_ | Desired full duration of the observation, specified in seconds |
 | _`start_time`_ | For offline / local host planning the desired start time may be given |
-| _`minimum_duration`_ | Shortest observation time that is required to obtain science usable data in seconds |
 
 ```
 durations:
   obs_duration: <sec>
-  minimum_duration: <sec>
   start_time: YYYY-mm-dd HH:MM:SS
 ```
 
@@ -120,11 +118,6 @@ Currently, these include
 |     | The observation should not proceed if any of these resources are not available. |
 
 
-### [Optional] Subarray configuration
-Subarray antenna layout related to PSF calculation   
-TBD
-
-
 ### [Optional] Noise diode
 A 20K noise diode is fitted at each receptor. The activation of the noise diode will trigger noise diodes on all antennas in the active subarray.
 
@@ -144,7 +137,7 @@ The default is 3 seconds, but when desired the observer can lengthen or shorten 
 |    | < all > or <m0XX, ...> |
 | _`cycle_len`_ | The noise diode will cycle through an on/off pattern in the amount of time set, specified in seconds or fraction of seconds. For L-band there is a maximum cycle length of 20 seconds. |
 | _`on_frac`_ | Fraction of the cycle time the noise diode must be in the on state. |
-| _`lead_time`_ | Lead time in seconds. Time added onto timestamps at which noise diode is set to execute the command, in order to ensure all antennas activate/deactivate the noise diode at the same time. |
+| _`lead_time`_ | Lead time in seconds. Time added onto timestamps at which noise diode is set to execute the command, in order to ensure all antennas activate/deactivate the noise diode at the same time. Default lead time is 5 seconds. |
 
 When a noise diode pattern is requested it will be set at the start of the observation and deactivated at the end of the observation.
 ```
@@ -166,22 +159,20 @@ For a single `scan` across a target, the necessary information is added using th
 
 | key | Value |
 | --- | --- |
-| _`duration`_ | Minimum duration of each scan across target, in seconds |
-| _`start`_ | Initial scan position as (x, y) offset in degrees |
-| _`end `_ | Final scan position as (x, y) offset in degrees |
-| _`projection`_ | Name of [projection](https://github.com/ska-sa/astrokat/wiki/Types-of-target-observations#specialised-scan-observation-types) in which to perform the scan|
+| _`start`_ | [optional] Initial scan position as (x, y) offset in degrees |
+| _`end `_ | [optional] Final scan position as (x, y) offset in degrees |
+| _`projection`_ | [optional] Name of [projection](https://github.com/ska-sa/astrokat/wiki/Types-of-target-observations#specialised-scan-observation-types) in which to perform the scan|
 
-The reader should note that target definition does not contain a **_`duration`_** option along with the _`type=scan`_ option, this is because the scan specific duration falls under the scan setup options
+The reader should note that target specification defines the minimum **_`duration`_** of the scan across the target along with the _`type=scan`_ option, with additional scan specific parameters under the scan setup options
 ```
 scan:
-  duration: <sec>
   start: <dx,dy>
   end: <dx,dy>
   projection: plate-carree
 observation_loop:
   - LST: <start>[-<end>]
     target_list:
-      - name=<name>, radec=<RA> <DECl>, tags=target, type=scan
+      - name=<name>, radec=<RA> <DECl>, tags=target, duration=<sec>, type=scan
 ```
 
 Alternative to a single scan is a _`raster_scan`_, which performs a series of equidistant scans across a target, either by scanning in azimuth or elevation.
@@ -192,15 +183,16 @@ Similar to the scan observation type above, additional information must be provi
 
 | key | Value |
 | --- | --- |
-| _`num_scans`_ | Number of scans across target |
-| _`scan_duration`_ | Minimum duration of each scan across target, in seconds |
-| _`scan_extent`_ | Angular distance of scan along scanning coordinate, in degrees |
-| _`scan_spacing`_ | Separation between each consecutive scan in degrees |
-| _`scan_in_azimuth`_ | True if scanning in azimuth, while elevation remains fixed; False if scanning in elevation and stepping in azimuth instead |
-| _`projection`_ | Name of [projection](https://github.com/ska-sa/astrokat/wiki/Types-of-target-observations#specialised-scan-observation-types) in which to perform the scan|
+| _`num_scans`_ | [required] Number of scans across target |
+| _`scan_duration`_ | [optional] Minimum duration of each scan across target, in seconds |
+| _`scan_extent`_ | [optional] Angular distance of scan along scanning coordinate, in degrees |
+| _`scan_spacing`_ | [optional] Separation between each consecutive scan in degrees |
+| _`scan_in_azimuth`_ | [optional] True if scanning in azimuth, while elevation remains fixed; False if scanning in elevation and stepping in azimuth instead |
+| _`projection`_ | [optional] Name of [projection](https://github.com/ska-sa/astrokat/wiki/Types-of-target-observations#specialised-scan-observation-types) in which to perform the scan|
 
 
-Target specification also does not have a **_`duration`_** option in the target specification, which must be provided in the _`raster_scan`_ section as a combination of _`num_scans`_ and _`scan_duration`_.
+Target definition specifies the **_`duration`_** for the entire raster scan across the target, which is combined with the _`num_scans`_ parameter in the _`raster_scan`_ section to obtain the per scan duration.
+This can be overwritted by the optional _`scan_duration`_ parameter in the _`raster_scan`_ section.
 ```
 raster_scan:
   num_scans: <#>
@@ -212,5 +204,5 @@ raster_scan:
 observation_loop:
   - LST: <start>[-<end>]
     target_list:
-      - name=<name>, radec=<RA> <DECl>, tags=target, type=raster_scan
+      - name=<name>, radec=<RA> <DECl>, tags=target, duration=<sec>, type=raster_scan
 ```
