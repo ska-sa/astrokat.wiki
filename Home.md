@@ -48,7 +48,15 @@ The AOD may use the dry-run to communicate with the astronomer to refine and fin
 ## Targets and observation specification
 The OPT will assist the user to achieve a MeerKAT schedule block with instructions in an observation file, as well as observational setup, through the GUI interface.
 
-If the OPT cannot be accessed or the astronomer selects to set up an observation offline, the following is available.
+Not all functionality is available through the OPT, some additional helper scripts associated with AstroKAT functionality is made available for the astronomer.
+If the OPT does not have the functionality or cannot be accessed the astronomer can make use of the AstroKAT COLAB notebooks or install the AstroKAT library to utilise the helper scripts offline.
+
+Easiest planning will be using the online python [notebooks](https://github.com/ska-sa/astrokat/tree/master/notebooks)
+--- which can be executed directly by viewing the selected notebook in GitHub and then rendering it in COLAB by clicking on the blue "Open in Colab" button at the top of each notebook.
+Once opened in Colab the notebook is alone standing and can be executed online.
+
+These examples also give usage instructions for running the installed helper scripts through the command line.
+Most useful will be the following:
 * All targets to be observed by MeerKAT requires information such as name, definition, structure and coordinate specification.
 Details on the required information can be found on [Observation target specification](https://github.com/ska-sa/astrokat/wiki/Observation-target-specification).
 * The `astrokat-targets.py` script provides a utility function for selecting [calibrators from MeerKAT observatory catalogues](https://github.com/ska-sa/astrokat/wiki/MeerKAT-calibrator-selection) as well as some basic functionality for command line observation evaluation during planning.
