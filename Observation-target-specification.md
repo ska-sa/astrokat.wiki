@@ -35,7 +35,9 @@ The following calibrator tags may appear in submitted/existing catalogues: `dela
 
 Specials such as planets are simply   
 `Sun, special`   
-and not discussed further.
+and not discussed further.    
+The full list of `special` object accepted by katpoint:    
+`specials = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']`
 
 The targets can be equatorial, horizontal or galactic.
 * Equatorial coordinates
