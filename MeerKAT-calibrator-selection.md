@@ -205,7 +205,7 @@ J1939-6342      radec bpcal fluxcal             19:39:25.05     -63:42:43.6     
 
 
 ## Solar system bodies
-Solar system body observations rely on the bodies defined by PyEphem's `Planet` and `MoonPlanet` objects
+Solar system body observations rely on the bodies defined by PyEphem's `Planet` objects
 ```
 import ephem
 from pprint import pprint
@@ -214,22 +214,46 @@ pprint(ephem._libastro.builtin_planets())
 
 Using the names of these objects the rise/set times, as well as closest calibrators can be calculated
 ```
-astrokat-targets.py --body Jupiter --cat-path catalogues/ --text-only --lst
-astrokat-targets.py --body Jupiter --cat-path catalogues/ --cal-tags gain bp flux pol --text-only --lst  --outfile jupiter.csv
+astrokat-targets.py --body Moon --cat-path catalogues/ --text-only --lst
+astrokat-targets.py --body Moon --cat-path catalogues/ --cal-tags gain flux pol --text-only --lst  --outfile lunar.csv
 ```
 
 Note the use of the `special` tag in the observation catalogue CSV file
 ```
-> cat jupiter.csv
+> cat lunar.csv
 # Observation catalogue for proposal ID None
 # PI: None
 # Contact details: None
-J0137+3309 | 3C48, radec polcal, 1:37:41.30, 33:09:35.1, (50.0 50000.0 0.524 1.738 -0.6396 0.0498)
-J0408-6545 | 0408-658, radec bpcal fluxcal, 4:08:20.38, -65:45:09.1, (145.0 18000.0 -0.979 3.366 -1.122 0.0861)
-J1939-6342 | 1934-638, radec bpcal fluxcal, 19:39:25.03, -63:42:45.6, (408.0 8640.0 -30.77 26.49 -7.098 0.6053)
-J2158-1501 | 2155-152, radec gaincal, 21:58:06.28, -15:01:09.3
-J2206-1835 | 2203-188, radec bpcal, 22:06:10.42, -18:35:38.7, (145.0 99000.0 2.185 -0.7118 0.1563 -0.0215)
-Jupiter, special
+J0059+0006 | 0056-001, radec gaincal, 0:59:05.51, 0:06:51.6, (74.0 8400.0 -0.9051 1.8362 -0.6141 0.0518)
+J0137+3309 | 3C48, radec polcal, 1:37:41.30, 33:09:35.1, (50.0 50000.0 0.524 1.7377 -0.6396 0.0498)
+J0408-6545 | 0408-658, radec bpcal fluxcal, 4:08:20.38, -65:45:09.1, (145.0 18000.0 -0.979 3.3662 -1.1216 0.0861)
+J0521+1638 | 3C138, radec polcal, 5:21:09.89, 16:38:22.1, (50.0 50000.0 1.3781 0.1619 -0.065 -0.01)
+Moon, special
+```
+
+
+## Comet ephemeris
+For objects such as comets a heliocentric elliptical orbit is assumed with the orbital position from as specified through the XEphem EDB database.
+The example use ephemeris from Minor Planet & Comet Ephemeris Service        
+https://www.minorplanetcenter.net/iau/MPEph/MPEph.html
+```
+astrokat-targets.py --xephem "C/2002 Y1" "C/2002 Y1 (Juels-Holvorcem)~e~103.7816~166.2194~128.8232~242.5695~0.0002609~0.99705756~0.0000~04/13.2508/2003~2000~g 6.5~4.0" --cal-tags gain flux --lst --cat-path catalogues/ --datetime '2019-02-07 16:30:00' --text-only --outfile C_2002_Y1.csv
+```
+
+Since the orbital elements moves fast, regular update for observations dates are required to keep the catalogue and observation files up to date
+```
+> cat C_2002_Y1.csv
+# Observation catalogue for proposal ID None
+# PI: None
+# Contact details: None
+C/2002 Y1 | C/2002 Y1 (Juels-Holvorcem), xephem solarsys target, C/2002 Y1~e~103.7816~166.2194~128.8232~242.5695~0~0.9970576~0~4/13.2508/2003~1/01/2000~g6.5~4~0
+J0408-6545 | 0408-658, radec bpcal fluxcal, 4:08:20.38, -65:45:09.1, (145.0 18000.0 -0.979 3.3662 -1.1216 0.0861)
+J0906-6829 | 0906-682, radec gaincal, 9:06:52.44, -68:29:39.8, (145.0 20000.0 0.768 1.3416 -0.6601 0.0573)
+```
+
+View the results
+```
+astrokat-targets.py --view C_2002_Y1.csv
 ```
 
 
