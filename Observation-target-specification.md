@@ -33,13 +33,7 @@ The following calibrator tags may appear in submitted/existing catalogues: `dela
 
 ### Target location
 
-Specials such as planets are simply   
-`Sun, special`   
-and not discussed further.    
-The full list of `special` object accepted by katpoint:    
-`specials = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']`
-
-The targets can be equatorial, horizontal or galactic.
+Targets can be equatorial, horizontal or galactic.
 * Equatorial coordinates
   * X = ra (right ascension) -- given as HH:MM:SS.f
   * Y = dec (declination) -- given as [sign]DD:MM:SS.f
@@ -52,6 +46,19 @@ The targets can be equatorial, horizontal or galactic.
 
 It is important to note that the target coordinates must be **astrometric**. That means the coordinates for the epoch specified.   
 Maximum northern pointing angle for MeerKAT is **+33**.
+
+Specials such as planets are simply   
+`Sun, special`   
+and not discussed further.    
+The full list of `special` object accepted by `katpoint`:    
+`specials = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']`
+
+For objects such as comets a heliocentric elliptical orbit is assumed with the orbital position from as specified through the XEphem EDB database.    
+Note: since the orbital parameters are added to a comma separated string for `katpoint`, the commas in the ephemeris specifications are replaced with tildes, `~`, when adding it as a target to a CSV catalogue or YAML observation file.
+```
+C/2002 Y1 (Juels-Holvorcem)~e~103.7816~166.2194~128.8232~242.5695~0.0002609~0.99705756~0.0000~04/13.2508/2003~2000~g  6.5~4.0
+```
+
 
 ## Notes on observation behaviour
 Fundamentally AstroKAT assumes and schedules targets in equatorial coordinates with delay tracking enabled.
