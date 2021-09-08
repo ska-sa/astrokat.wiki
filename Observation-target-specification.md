@@ -61,12 +61,17 @@ C/2002 Y1 (Juels-Holvorcem)~e~103.7816~166.2194~128.8232~242.5695~0.0002609~0.99
 
 
 ## Notes on observation behaviour
-Fundamentally AstroKAT assumes and schedules targets in equatorial coordinates with delay tracking enabled.
-Thus, internally, galactic coordinates will be converted to their equatorial (ICRS) coordinates when observing.
-In general, horizontal coordinate specifications will be submitted as is, since the anticipated behaviour is pointing at a specific location -- and waiting for the sky to drift by.
-Since a phase center does not exist when specifying horizontal coordinates, these pointings will not have delay tracking corrections.    
-The exception to the rule is when horizontal coordinates are specified for "scan" type observations.
-For these short observations the horizontal will be converted to equatorial coordinates at the time of observation, and delay tracking enabled for the scan procedures.
+Fundamentally AstroKAT assumes and schedules targets in equatorial `(ra, dec)` coordinates with delay tracking enabled.   
+Thus, internally,
+- galactic `(l, b)` coordinates will be converted to their equatorial (ICRS) coordinates when observing,
+- as well as all scan type observations specifying targets in horizontal `(az, el)` coordinates.
+
+The conversion of scan type targets to equatorial coordinates are a special case.   
+In general, horizontal coordinate specifications will be submitted as is, since the anticipated behaviour is pointing at a fixed sky location and waiting for the sky to drift by.
+Thus, the concept of a phase centre does not exist when specifying horizontal coordinates and these pointings will not have delay tracking corrections.    
+
+An exception to the rule has been identified for the scan type observations which may be specified as horizontal target coordinates, but require delay tracking since the telescope is moving across the target.
+In order to accommodate this specification, all targets for scan type observations will be converted to `(ra, dec)` coordinates internally to ensure delay tracking corrections.
 
 ## Example Targets
 Targets are implemented using [katpoint](https://pypi.org/project/katpoint/), based on [PyEphem](http://rhodesmill.org/pyephem/)
