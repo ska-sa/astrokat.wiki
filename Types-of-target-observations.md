@@ -4,21 +4,39 @@ The most standard observation type is to _`track`_ a target during observation, 
 ## Standard observation types
 
 ### Tracking a target
-Stay on target for the duration of the observation by tracking the target in time.   
-Observation input requires a _`target`_ specified as a _`katpoint.Target`_ object, as well as the _`duration`_ to track the target in seconds.   
-The system assumes tracking of targets as the default observation type and thus the _`type`_ keyword is optional for these target specifications:   
-`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0`   
-or    
-`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0, type=track`   
+Stay on target for the duration of the observation by tracking the target in time.
+Observation input requires a _`target`_ specified as a _`katpoint.Target`_ object, as well as the _`duration`_ to track the target in seconds.
+The system assumes tracking of targets as the default observation type and thus the _`type`_ keyword is optional for these target specifications:
+`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0`
+or
+`- name=track_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=30.0, type=track`
 
 
 ### Performing a drift scan
-Track a constant point in front of the target on the expected trajectory, allowing the object to _`drift`_ over the observation point. This generally results in a map of the observed beam pattern.    
+Track a constant point in front of the target on the expected trajectory, allowing the object to _`drift`_ over the observation point. This generally results in a map of the observed beam pattern.
 Similar to the _`track`_ observation, a _`target`_ and _`duration`_ is required as input to this observation type.
-The target coordinate given should be the target/point of interest, the system will use the duration of the drift scan to calculate a fixed horizontal position in front of the target that will position the target crossing approximately halve way through the scan.   
-It should be noted that since the telescope continues to point to the same place, no delay tracking updates will be applied during the time of the drift observation.   
-An example definition of a drift scan      
-`name=drift_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=60.0, type=drift_scan`    
+The target coordinate given should be the target/point of interest, the system will use the duration of the drift scan to calculate a fixed horizontal position in front of the target that will position the target crossing approximately halve way through the scan.
+It should be noted that since the telescope continues to point to the same place, no delay tracking updates will be applied during the time of the drift observation.
+An example definition of a drift scan
+`name=drift_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=60.0, type=drift_scan`
+
+
+### performing reference pointing scan
+Perform a collection of offset pointings on the nearest pointing calibrator.
+Obtain interferometric gain solutions from the calibration pipeline.
+Fit primary beams to the gains and calculate pointing offsets from them.
+Store pointing offsets in telstate.
+Similar to the _`track`_ observation, a _`target`_ and _`duration`_ is required as input to this observation type.
+An example definition of a reference pointing scan:
+```
+reference_pointing_scan:
+  extent: 1.0
+  num_pointings: 3
+observation_loop:(see wiki for target options)
+  - LST: 0:00-23:50
+    target_list:
+      - name=1934-638, radec=19:39:25.03 -63:42:45.63, tags=pointingcal, duration=120.0, type=reference_pointing_scan
+```
 
 
 ## Specialised scan observation types
@@ -36,12 +54,12 @@ The forward projections transform spherical coordinates into planar coordinates.
 
 ### Performing a scan
 Scans across a target: The scan starts at an offset, in degrees, from the target and ends at an offset, in degrees. These offsets are calculated in a projected coordinate system.
-The only required input parameter is the _`target`_ as _`katpoint.Target`_ object and _`duration`_, with the _`duration`_ specifying the minimum duration of the scan across the target in seconds.    
+The only required input parameter is the _`target`_ as _`katpoint.Target`_ object and _`duration`_, with the _`duration`_ specifying the minimum duration of the scan across the target in seconds.
 The following optional parameters are also available:
 * _`start`_ : Initial scan position as (x, y) offset in degrees
 * _`end `_ : Final scan position as (x, y) offset in degrees
 * _`projection`_ : Name of projection in which to perform
-Example of defining a target scan:   
+Example of defining a target scan:
 ```
 scan:
   start: -3.0,0.0
@@ -57,7 +75,7 @@ observation_loop:
 
 ### Performing a raster scan
 A series of equidistant scans across a target performed by scanning in either azimuth or elevation.
-The default is to `scan` in azimuth and `step` in elevation, leading to a series of horizontal scans.    
+The default is to `scan` in azimuth and `step` in elevation, leading to a series of horizontal scans.
 Required input parameters for a raster scan observation are:
 * _`target`_ as _`katpoint.Target`_ object
 * _`duration`_ : Minimum duration of the raster scan across target, in seconds
@@ -70,7 +88,7 @@ The following optional parameters are available:
 * _`scan_in_azimuth`_ : True if scanning in azimuth, while elevation remains fixed; False if scanning in elevation and stepping in azimuth instead
 * _`projection`_ : Name of projection in which to perform
 
-An example of defining a raster scan:   
+An example of defining a raster scan:
 ```
 raster_scan:
   num_scans: 3
