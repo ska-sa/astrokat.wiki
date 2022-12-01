@@ -15,20 +15,20 @@ The structure of each target specified in the input catalogues can be assumed to
 Note: All information provided in the catalogue file must be standard text, no unicode characters are allowed.
 
 ### Target name
-User free form string associated with the target.   
-Sometimes a target may have a number of names associated and these can be listed using the '`|`' to separate names.   
-`*J0025-2602 | PKS 0023-26 | OB-238`   
-The asterisk, '`*`', character indicate the preferred target name to use.    
+User free form string associated with the target.
+Sometimes a target may have a number of names associated and these can be listed using the '`|`' to separate names.
+`*J0025-2602 | PKS 0023-26 | OB-238`
+The asterisk, '`*`', character indicate the preferred target name to use.
 **Important to note** is that the standard naming convention assumed is the `J` format and some auto tasks may not run if a different naming convention is selected as preferred target name.
 
 ### Tags
 A list of tags associated with the provided target coordinates.
-These are generally provided by the proposing astronomer for pointing information.   
-The first tag is always the format of the coordinates provided:    
-`radec` or `azel` or `gal`   
+These are generally provided by the proposing astronomer for pointing information.
+The first tag is always the format of the coordinates provided:
+`radec` or `azel` or `gal`
 `J2000` is assumed as default epoch.
 
-The following calibrator tags may appear in submitted/existing catalogues: `delaycal`, `gaincal`, `bpcal`, `fluxcal`, `polcal`      
+The following calibrator tags may appear in submitted/existing catalogues: `delaycal`, `gaincal`, `bpcal`, `fluxcal`, `polcal`, `pointingcal`
 **Important to note** is that these tags are used by the telescope pipelines and some MeerKAT processing software require the `delaycal` tag for secondary gain/phase calibrators.
 
 ### Target location
@@ -44,16 +44,16 @@ Targets can be equatorial, horizontal or galactic.
   * X = l (galactic longitude) -- given as an angle in degrees
   * Y = b (galactic latitude) -- given as an angle in degrees
 
-It is important to note that the target coordinates must be **astrometric**. That means the coordinates for the epoch specified.   
+It is important to note that the target coordinates must be **astrometric**. That means the coordinates for the epoch specified.
 Maximum northern pointing angle for MeerKAT is **+33**.
 
-Specials such as planets are simply   
-`Sun, special`   
-and not discussed further.    
-The full list of `special` object accepted by `katpoint`:    
+Specials such as planets are simply
+`Sun, special`
+and not discussed further.
+The full list of `special` object accepted by `katpoint`:
 `specials = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']`
 
-For objects such as comets a heliocentric elliptical orbit is assumed with the orbital position from as specified through the XEphem EDB database.    
+For objects such as comets a heliocentric elliptical orbit is assumed with the orbital position from as specified through the XEphem EDB database.
 Note: since the orbital parameters are added to a comma separated string for `katpoint`, the commas in the ephemeris specifications are replaced with tildes, `~`, when adding it as a target to a CSV catalogue or YAML observation file.
 ```
 C/2002 Y1 (Juels-Holvorcem)~e~103.7816~166.2194~128.8232~242.5695~0.0002609~0.99705756~0.0000~04/13.2508/2003~2000~g  6.5~4.0
@@ -61,14 +61,14 @@ C/2002 Y1 (Juels-Holvorcem)~e~103.7816~166.2194~128.8232~242.5695~0.0002609~0.99
 
 
 ## Notes on observation behaviour
-Fundamentally AstroKAT assumes and schedules targets in equatorial `(ra, dec)` coordinates with delay tracking enabled.   
+Fundamentally AstroKAT assumes and schedules targets in equatorial `(ra, dec)` coordinates with delay tracking enabled.
 Thus, internally,
 - galactic `(l, b)` coordinates will be converted to their equatorial (ICRS) coordinates when observing,
 - as well as all scan type observations specifying targets in horizontal `(az, el)` coordinates.
 
-The conversion of scan type targets to equatorial coordinates are a special case.   
+The conversion of scan type targets to equatorial coordinates are a special case.
 In general, horizontal coordinate specifications will be submitted as is, since the anticipated behaviour is pointing at a fixed sky location and waiting for the sky to drift by.
-Thus, the concept of a phase centre does not exist when specifying horizontal coordinates and these pointings will not have delay tracking corrections.    
+Thus, the concept of a phase centre does not exist when specifying horizontal coordinates and these pointings will not have delay tracking corrections.
 
 An exception to the rule has been identified for the scan type observations which may be specified as horizontal target coordinates, but require delay tracking since the telescope is moving across the target.
 In order to accommodate this specification, all targets for scan type observations will be converted to `(ra, dec)` coordinates internally to ensure delay tracking corrections.
@@ -117,7 +117,7 @@ target.tags
 Errors can be difficult to identify, but the following list provides the most common:
 * Spaces can be replaced with short space, long space or tab characters
 * Name(s) specification can contain the '`|`', '`*`' and '`-`' characters prone to be replaced with special characters by word processing software.
-* Target declination in the southern hemisphere requires a negative sign,'`-`', and this is most common replaced by the double dash '`--`' character and difficult to see the difference when reading the target.   
+* Target declination in the southern hemisphere requires a negative sign,'`-`', and this is most common replaced by the double dash '`--`' character and difficult to see the difference when reading the target.
 Also when C&P the negative sign of the declination coordinate can be lost, meaning the target could potentially be unreachable if it now gives a far northern target declination.
 * Spelling errors can be provided by selecting from a list of tags
 
