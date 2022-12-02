@@ -28,8 +28,7 @@ The first tag is always the format of the coordinates provided:
 `radec` or `azel` or `gal`
 `J2000` is assumed as default epoch.
 
-The following calibrator tags may appear in submitted/existing catalogues: `delaycal`, `gaincal`, `bpcal`, `fluxcal`, `polcal`, `pointingcal`
-**Important to note** is that these tags are used by the telescope pipelines and some MeerKAT processing software require the `delaycal` tag for secondary gain/phase calibrators.
+The following calibrator tags may appear in submitted/existing catalogues: `delaycal`, `gaincal`, `bpcal`, `fluxcal`, `polcal`, `pointingcal`. **Important to note** is that these tags are used by the telescope pipelines and some MeerKAT processing software require the `delaycal` tag for secondary gain/phase calibrators.
 
 ### Target location
 
