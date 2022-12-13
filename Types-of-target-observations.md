@@ -30,7 +30,7 @@ Similar to the _`track`_ observation, a _`target`_ and _`duration`_ is required 
 
 Reference pointing takes two arguments as input, namely:
 
-`extent` - Maximum distance of offset from target, in degree (`defaults=1.0`).
+`extent` - Maximum distance of offset from target, in degree (`default=1.0`).
 
 `num_pointings` - Number of offset pointings(`default=3`).
 
