@@ -21,18 +21,18 @@ An example definition of a drift scan
 `name=drift_1934, radec=19:39:25.03 -63:42:45.63, tags=target, duration=60.0, type=drift_scan`
 
 
-### performing reference pointing scan
+### Performing a reference pointing scan
 Perform a collection of offset pointings on the nearest pointing calibrator.
 Obtain interferometric gain solutions from the calibration pipeline.
 Fit primary beams to the gains and calculate pointing offsets from them.
-Store pointing offsets in telstate.
-Similar to the _`track`_ observation, a _`target`_ and _`duration`_ is required as input to this observation type.
+Store pointing offsets in telstate for access in subsequent target tracks.
+Similar to the _`track`_ observation function, a _`target`_ and _`duration`_ is required as input to this observation type.
 
-Reference pointing takes two arguments as input, namely:
+Apart from the target label, the Reference Pointing feature accepts two additional input parameters, namely:
 
-`extent` - Maximum distance of offset from target, in degree (`default=1.0`).
+`extent` - Maximum distance of each pointing offset from the target, in degrees (`default=1.0`).
 
-`num_pointings` - Number of offset pointings(`default=3`).
+`num_pointings` - Number of offset pointings to be performed for the gain calculations (`default=3`).
 
 An example definition of a reference pointing scan:
 ```
